@@ -1,26 +1,24 @@
-"""Entry for make.fun's "Pets Complain: One Line, One Laugh".
+"""One-liner entry for the "Pets Complain: One Line, One Laugh" contest.
 
-The whole entry is one line, written to /output/entry.txt where the
-sealed scorer and the model judge read it:
-
-    He throws the ball, I bring it back, and somehow I'M the one who 'needs training.'
-
-One joke, no scaffolding: the program exists only to put that sentence
-in the file, byte for byte, every run.
+The line this program submits, written from the pet's point of view:
+He throws the ball, I bring it back, and somehow I'M the one who 'needs training.'
 """
+
 import os
 
 LINE = "He throws the ball, I bring it back, and somehow I'M the one who 'needs training.'"
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+    """Write the entry line to entry.txt inside the output directory."""
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
     main()
 
-# rewritten in a fresh session for resubmission — one-liner unchanged
+# Revised: kept the entry writer minimal so the submitted line stays exact.
